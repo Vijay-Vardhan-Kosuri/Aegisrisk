@@ -19,3 +19,4 @@ def test_add_and_list_credit_history(client, auth_headers):
     lst = client.get("/api/v1/credit-history?customer_id=1", headers=h)
     assert lst.status_code == 200
     assert any(item["institution_name"] == "HDFC Demo Bank" for item in lst.json())
+# PR 038: Implement customer credit history records
