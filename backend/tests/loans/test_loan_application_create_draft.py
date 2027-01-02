@@ -19,3 +19,4 @@ def test_create_draft_loan_application(client, auth_headers):
     )
     assert resp.status_code == 201
     assert resp.json()["status"] == "Draft"
+# PR 088: Add loan repayment schedule generation
