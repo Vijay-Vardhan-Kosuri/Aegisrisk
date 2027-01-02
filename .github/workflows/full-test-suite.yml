@@ -1,0 +1,41 @@
+name: Full Test Suite
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  full-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify test file count (100-199 once test suite PRs land)
+        run: |
+          BACKEND_TESTS=$(find backend/tests -name "test_*.py" 2>/dev/null | wc -l)
+          FRONTEND_TESTS=$(find frontend/tests -name "*.test.*" 2>/dev/null | wc -l)
+          TOTAL=$((BACKEND_TESTS + FRONTEND_TESTS))
+          echo "Backend: $BACKEND_TESTS, Frontend: $FRONTEND_TESTS, Total: $TOTAL"
+          if [ -d backend/tests/e2e ] && [ "$TOTAL" -gt 0 ]; then
+            test "$TOTAL" -ge 100 && test "$TOTAL" -le 199
+          fi
+      - name: Run full backend Pytest suite
+        if: hashFiles('backend/requirements.txt') != '' && hashFiles('backend/tests/**/*.py') != ''
+        working-directory: backend
+        env:
+          APP_ENV: test
+        run: |
+          pip install -r requirements.txt
+          pytest --cov=app --cov-report=term-missing
+      - name: Run full frontend Vitest suite
+        if: hashFiles('frontend/package.json') != '' && hashFiles('frontend/tests/**') != ''
+        working-directory: frontend
+        run: |
+          npm install
+          npm run test

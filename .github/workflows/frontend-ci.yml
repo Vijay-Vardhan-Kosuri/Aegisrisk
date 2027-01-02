@@ -1,0 +1,33 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "frontend/**"
+  push:
+    branches: [main]
+
+jobs:
+  frontend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        if: hashFiles('frontend/package.json') != ''
+        run: npm install
+      - name: TypeScript typecheck
+        if: hashFiles('frontend/tsconfig.json') != ''
+        run: npm run typecheck
+      - name: Run Vitest component tests
+        if: hashFiles('frontend/tests/**') != ''
+        run: npm run test
+      - name: Build production bundle
+        if: hashFiles('frontend/src/**') != ''
+        run: npm run build

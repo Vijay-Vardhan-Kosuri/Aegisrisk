@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+
+# Logs & PR snapshot
+logs/
+*.log
+.pr_snapshot/
+
+# ML Artifacts (keep registry metadata, ignore large temporary binaries if needed)
+ml/model_registry/artifacts/*.tmp
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

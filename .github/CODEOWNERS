@@ -1,0 +1,5 @@
+* @platform-engineering
+/backend/app/permissions/ @security-team
+/backend/app/ml/ @ml-engineering
+/frontend/ @frontend-team
+/.github/ @platform-engineering
