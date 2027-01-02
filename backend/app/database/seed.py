@@ -481,3 +481,4 @@ def run_seed() -> None:
 if __name__ == "__main__":
     run_seed()
     print("Synthetic banking & credit risk dataset seeded successfully.")
+# PR 031: Implement bank branch management
