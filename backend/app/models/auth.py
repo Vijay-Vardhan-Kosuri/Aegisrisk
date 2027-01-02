@@ -170,3 +170,4 @@ class RevokedToken(Base):
     )
     revoked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+# PR 011: Implement user database model
