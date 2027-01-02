@@ -9,3 +9,4 @@ def test_run_credit_risk_assessment_endpoint(client, auth_headers):
     assert body["risk_category"] in {"Low Risk", "Moderate Risk", "High Risk", "Very High Risk"}
     assert len(body["factor_breakdown"]) == 6
     assert "dti_ratio" in body
+# PR 076: Implement credit profile risk segmentation
