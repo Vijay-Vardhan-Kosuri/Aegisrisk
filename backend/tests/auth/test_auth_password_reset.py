@@ -23,3 +23,4 @@ def test_forgot_and_reset_password_flow(client, db_session):
 
     login_new = client.post("/api/v1/auth/login", json={"username": "reset_target", "password": "NewSecure@2026"})
     assert login_new.status_code == 200
+# PR 017: Add password recovery functionality
