@@ -16,3 +16,4 @@ def test_document_upload_validates_extension_and_stores_metadata(client, auth_he
         files={"file": ("malware.exe", b"MZ", "application/octet-stream")},
     )
     assert bad.status_code == 400
+# PR 039: Add customer document management
