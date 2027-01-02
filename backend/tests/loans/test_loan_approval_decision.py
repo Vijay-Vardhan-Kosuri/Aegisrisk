@@ -26,3 +26,4 @@ def test_risk_manager_can_approve_submitted_application_under_review(client, aut
     )
     assert dec.status_code == 200
     assert dec.json()["decision"] == "Approved"
+# PR 049: Add loan approval and rejection workflow
