@@ -536,3 +536,4 @@ def add_application_note(
     db.commit()
     db.refresh(note)
     return note
+# PR 047: Add loan application status workflow
