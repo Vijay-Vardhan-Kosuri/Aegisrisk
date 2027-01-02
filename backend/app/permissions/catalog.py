@@ -270,3 +270,4 @@ GLOBAL_SCOPE_ROLES = {
     "Auditor",
     "Management / Executive",
 }
+# PR 021: Create role and permission database models
