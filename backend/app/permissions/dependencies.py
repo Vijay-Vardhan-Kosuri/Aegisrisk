@@ -204,3 +204,4 @@ def prevent_self_approval(
         raise BusinessRuleViolationError(
             "Segregation of duties violation: you cannot approve or reject an application you created or are assigned to."
         )
+# PR 022: Implement centralized permission checking
