@@ -224,3 +224,4 @@ class LoanApplicationDetailOut(LoanApplicationOut):
     approvals: List[LoanApprovalOut] = []
     balance: Optional[LoanBalanceOut] = None
     repayments: List[LoanRepaymentOut] = []
+# PR 043: Implement loan application submission API
