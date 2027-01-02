@@ -31,3 +31,4 @@ def test_approved_loan_disbursement_creates_balance(client, auth_headers):
     detail = client.get(f"/api/v1/loan-applications/{app['id']}", headers=auth_headers["bankadmin"]).json()
     assert detail["status"] == "Disbursed"
     assert float(detail["balance"]["outstanding_principal"]) == 300000.0
+# PR 050: Add loan disbursement management
