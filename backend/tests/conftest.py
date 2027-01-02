@@ -111,3 +111,4 @@ def auth_headers(seeded_session_factory) -> Dict[str, Dict[str, str]]:
             tokens[uname] = {"Authorization": f"Bearer {resp.json()['access_token']}"}
     app.dependency_overrides.clear()
     return tokens
+# PR 104: Add comprehensive backend API tests
