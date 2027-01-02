@@ -41,3 +41,4 @@ ml/model_registry/artifacts/*.tmp
 .idea/
 .DS_Store
 Thumbs.db
+# PR 001: Initialize banking credit risk analytics project structure
