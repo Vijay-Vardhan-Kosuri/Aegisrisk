@@ -47,3 +47,4 @@ jobs:
           name: backend-coverage
           path: backend/coverage.xml
 # PR 108: Configure GitHub Actions backend and frontend CI
+# PR 108 (feature/github-ci): ci: configure backend and frontend github actions
