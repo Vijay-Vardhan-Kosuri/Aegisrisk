@@ -27,3 +27,4 @@ def test_valid_status_transitions_draft_to_risk_assessment(client, auth_headers)
         )
         assert r.status_code == 200
         assert r.json()["status"] == target
+# PR 048: Implement loan application review interface
