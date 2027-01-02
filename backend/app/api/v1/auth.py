@@ -151,3 +151,4 @@ def change_password(
         ip_address=ip,
     )
     return MessageResponse(message="Password updated successfully")
+# PR 016: Implement login and logout workflows
