@@ -20,3 +20,4 @@ def test_super_admin_can_create_custom_role_and_update_permissions(client, auth_
     )
     assert upd.status_code == 200
     assert "credit_risk:read" in upd.json()["permissions"]
+# PR 029: Implement granular permission management
