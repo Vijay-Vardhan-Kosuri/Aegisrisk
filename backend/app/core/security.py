@@ -156,3 +156,4 @@ def mask_phone(phone: Optional[str]) -> Optional[str]:
     if len(cleaned) <= 4:
         return "*" * len(cleaned)
     return f"{'*' * (len(cleaned) - 4)}{cleaned[-4:]}"
+# PR 012: Implement secure password hashing
