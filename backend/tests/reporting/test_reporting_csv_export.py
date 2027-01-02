@@ -7,3 +7,4 @@ def test_export_report_as_csv(client, auth_headers):
     assert exp.status_code == 200
     assert "text/csv" in exp.headers["content-type"]
     assert b"Report Code" in exp.content
+# PR 098: Add PDF and CSV report exports
