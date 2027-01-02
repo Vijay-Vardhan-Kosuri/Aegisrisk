@@ -19,3 +19,4 @@ def test_list_and_create_loan_product(client, auth_headers):
     )
     assert create.status_code == 201
     assert create.json()["code"] == "EDU-PRM"
+# PR 041: Implement loan product management
