@@ -14,3 +14,4 @@ def test_permission_denied_creates_audit_log_entry(client, auth_headers, db_sess
         )
     ).all()
     assert len(denied) >= 1
+# PR 030: Add RBAC audit tracking
