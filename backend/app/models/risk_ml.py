@@ -151,3 +151,4 @@ class DefaultPrediction(Base):
     predicted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
     model: Mapped["MLModel"] = relationship("MLModel", back_populates="predictions")
+# PR 053: Add credit risk assessment data models
