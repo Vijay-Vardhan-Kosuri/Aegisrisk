@@ -6,3 +6,4 @@ def test_analyst_notes_persisted_on_assessment(client, auth_headers):
     )
     assert resp.status_code == 201
     assert resp.json()["analyst_notes"] == "Verified collateral valuation"
+# PR 060: Add credit risk assessment reporting
