@@ -1,0 +1,27 @@
+name: Security Scan
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Bandit SAST on backend
+        if: hashFiles('backend/app/**/*.py') != ''
+        run: |
+          pip install bandit
+          bandit -r backend/app -ll
+      - name: Run npm audit on frontend
+        if: hashFiles('frontend/package.json') != ''
+        working-directory: frontend
+        run: |
+          npm install --package-lock-only
+          npm audit --audit-level=high || true

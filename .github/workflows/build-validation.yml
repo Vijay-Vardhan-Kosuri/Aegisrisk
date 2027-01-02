@@ -1,0 +1,22 @@
+name: Build Validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose configuration
+        if: hashFiles('docker-compose.yml') != ''
+        run: docker compose config
+      - name: Build backend image
+        if: hashFiles('docker/backend.Dockerfile') != '' && hashFiles('backend/requirements.txt') != ''
+        run: docker build -f docker/backend.Dockerfile -t aegisrisk-backend:ci .
+      - name: Build frontend image
+        if: hashFiles('docker/frontend.Dockerfile') != '' && hashFiles('frontend/package.json') != '' && hashFiles('frontend/src/**') != ''
+        run: docker build -f docker/frontend.Dockerfile -t aegisrisk-frontend:ci .

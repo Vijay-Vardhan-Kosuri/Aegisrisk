@@ -1,0 +1,26 @@
+name: Code Quality
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint and format check (Ruff)
+        if: hashFiles('backend/app/**/*.py') != ''
+        working-directory: backend
+        run: |
+          pip install ruff
+          ruff check app --select E,F,I --ignore E501
+      - name: TypeScript strict check
+        if: hashFiles('frontend/package.json') != '' && hashFiles('frontend/src/**') != ''
+        working-directory: frontend
+        run: |
+          npm install
+          npm run typecheck
