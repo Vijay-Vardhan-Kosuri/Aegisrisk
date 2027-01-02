@@ -13,3 +13,4 @@ def test_all_required_tables_exist_in_metadata():
         "portfolio_snapshots", "risk_reports", "notifications", "audit_logs", "system_settings",
     }
     assert expected.issubset(set(Base.metadata.tables.keys()))
+# PR 106: Add database and financial calculation tests
