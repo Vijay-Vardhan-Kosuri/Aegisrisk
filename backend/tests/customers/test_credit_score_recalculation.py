@@ -7,3 +7,4 @@ def test_credit_score_recalculation_appends_history(client, auth_headers):
 
     after = client.get("/api/v1/customers/1/credit-summary", headers=h).json()["score_history"]
     assert len(after) == len(before) + 1
+# PR 072: Add credit score history tracking
