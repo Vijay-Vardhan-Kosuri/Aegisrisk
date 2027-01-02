@@ -32,3 +32,4 @@ def test_loan_officer_can_register_customer(client, auth_headers):
     assert resp.status_code == 201
     assert resp.json()["customer_code"].startswith("CUST-")
     assert resp.json()["full_name"] == "Kiran Desai"
+# PR 036: Implement customer employment information
