@@ -34,3 +34,4 @@ class TimestampMixin:
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False,
     )
+# PR 004: Add PostgreSQL database configuration
