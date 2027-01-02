@@ -136,7 +136,7 @@ class GitHubClient:
         method: str,
         path: str,
         payload: Optional[Dict[str, Any]] = None,
-        retries: int = 3,
+        retries: int = 5,
     ) -> Any:
         url = f"{self.base_url}{path}" if path.startswith("/") else path
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
@@ -153,7 +153,7 @@ class GitHubClient:
         for attempt in range(1, retries + 1):
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
-                with urllib.request.urlopen(req, context=self.ssl_ctx, timeout=30) as resp:
+                with urllib.request.urlopen(req, context=self.ssl_ctx, timeout=60) as resp:
                     raw = resp.read().decode("utf-8")
                     return json.loads(raw) if raw else {}
             except urllib.error.HTTPError as exc:
@@ -162,7 +162,7 @@ class GitHubClient:
                     time.sleep(2 * attempt)
                     continue
                 raise RuntimeError(f"GitHub API {method} {url} -> HTTP {exc.code}: {body}") from exc
-            except (urllib.error.URLError, ssl.SSLError) as exc:
+            except (urllib.error.URLError, ssl.SSLError, TimeoutError, OSError) as exc:
                 last_err = exc
                 if "CERTIFICATE_VERIFY_FAILED" in str(exc) or isinstance(exc, ssl.SSLError):
                     self.ssl_ctx = build_ssl_context(insecure=True)
@@ -170,7 +170,7 @@ class GitHubClient:
                 if attempt < retries:
                     time.sleep(2 * attempt)
                     continue
-                raise RuntimeError(f"GitHub API connection/SSL error: {exc}") from exc
+                raise RuntimeError(f"GitHub API connection/timeout error: {exc}") from exc
 
         raise RuntimeError(f"GitHub API request failed: {last_err}")
 
@@ -178,11 +178,18 @@ class GitHubClient:
         existing = self.request("GET", f"/pulls?state=open&head={self.owner}:{head}&base={base}")
         if isinstance(existing, list) and existing:
             return existing[0]
-        return self.request(
-            "POST",
-            "/pulls",
-            payload={"title": title, "body": body, "head": head, "base": base},
-        )
+        try:
+            return self.request(
+                "POST",
+                "/pulls",
+                payload={"title": title, "body": body, "head": head, "base": base},
+            )
+        except RuntimeError as exc:
+            if "HTTP 422" in str(exc):
+                existing_after = self.request("GET", f"/pulls?state=open&head={self.owner}:{head}&base={base}")
+                if isinstance(existing_after, list) and existing_after:
+                    return existing_after[0]
+            raise
 
     def wait_for_checks(self, sha: str, timeout_sec: int = 360) -> None:
         deadline = time.monotonic() + timeout_sec
@@ -498,7 +505,7 @@ def execute_pr_automation(
             continue
 
         if args.push:
-            run_git(["push", auth_url, f"{branch}:{branch}", "--force-with-lease"], env=env, secret=token)
+            run_git(["push", auth_url, f"{branch}:{branch}", "--force"], env=env, secret=token)
 
         if gh is not None:
             pr_obj = gh.create_or_get_pr(
