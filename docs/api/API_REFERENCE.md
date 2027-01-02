@@ -12,3 +12,4 @@ Interactive OpenAPI / Swagger UI is served at `http://localhost:8000/docs`.
 - **Fraud Monitoring**: `GET /api/v1/fraud-alerts`, `POST /api/v1/fraud-alerts/scan`, `GET/PUT /api/v1/fraud-alerts/rules`, `GET /api/v1/fraud-alerts/{id}`, `POST /api/v1/fraud-alerts/{id}/assign`, `POST /api/v1/fraud-alerts/{id}/status`, `GET /api/v1/investigations`
 - **Dashboard, Portfolio & Reports**: `GET /api/v1/dashboard`, `GET /api/v1/portfolio`, `POST /api/v1/portfolio/snapshots`, `GET /api/v1/reports`, `POST /api/v1/reports/generate`, `GET /api/v1/reports/{id}/export?format=pdf|csv|xlsx`
 - **Compliance & Settings**: `GET /api/v1/audit-logs`, `GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`, `GET /api/v1/settings`, `PUT /api/v1/settings/{key}`
+<!-- PR 077: Add customer credit analytics API -->
