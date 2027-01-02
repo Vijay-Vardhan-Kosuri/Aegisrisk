@@ -25,3 +25,4 @@ erDiagram
     ml_models ||--o{ default_predictions : "produces"
     fraud_alerts ||--o{ fraud_investigations : "logs"
 ```
+<!-- PR 110: Finalize production readiness and deployment documentation -->
