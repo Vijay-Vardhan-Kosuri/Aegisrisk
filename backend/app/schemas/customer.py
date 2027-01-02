@@ -160,3 +160,4 @@ class CustomerCreditSummaryOut(BaseModel):
     avg_on_time_payment_ratio: float
     credit_histories: List[CreditHistoryOut]
     score_history: List[CreditScoreHistoryOut]
+# PR 033: Implement customer registration API
