@@ -136,3 +136,4 @@ class UserProfileOut(BaseModel):
     last_login_at: Optional[datetime] = None
 
     model_config = {"from_attributes": True}
+# PR 013: Add user registration API
