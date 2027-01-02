@@ -6,3 +6,4 @@ def test_update_customer_segment_and_kyc(client, auth_headers):
     )
     assert resp.status_code == 200
     assert resp.json()["segment"] == "HNI"
+# PR 037: Add customer financial profile management
