@@ -107,3 +107,4 @@ export const AuditLogsPage: React.FC = () => {
     </div>
   )
 }
+// PR 103: Implement centralized application audit logging
