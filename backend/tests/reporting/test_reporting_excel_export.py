@@ -7,3 +7,4 @@ def test_export_report_as_excel(client, auth_headers):
     assert exp.status_code == 200
     assert "spreadsheetml" in exp.headers["content-type"]
     assert exp.content[:2] == b"PK"  # Valid ZIP/XLSX magic header
+# PR 099: Implement Excel report generation
