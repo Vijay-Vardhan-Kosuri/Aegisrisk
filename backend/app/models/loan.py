@@ -356,3 +356,4 @@ class LoanStatusHistory(Base):
     application: Mapped["LoanApplication"] = relationship(
         "LoanApplication", back_populates="status_history"
     )
+# PR 042: Create loan application database models
