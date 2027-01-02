@@ -11,3 +11,4 @@ def test_add_internal_note_and_filter_applications(client, auth_headers):
     assert lst.status_code == 200
     for item in lst.json()["items"]:
         assert item["status"] == "Disbursed"
+# PR 045: Add loan application listing and filtering
