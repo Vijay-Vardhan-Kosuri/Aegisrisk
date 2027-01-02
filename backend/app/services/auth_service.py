@@ -342,3 +342,4 @@ def change_user_password(
         ip_address=ip_address,
         commit=True,
     )
+# PR 014: Implement JWT authentication
