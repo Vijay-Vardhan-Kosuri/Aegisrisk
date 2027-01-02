@@ -7,3 +7,4 @@ def test_bank_admin_can_assign_loan_officer(client, auth_headers):
     )
     assert resp.status_code == 200
     assert resp.json()["assigned_officer_id"] == me_officer["id"]
+# PR 046: Implement loan application assignment
