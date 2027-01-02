@@ -123,3 +123,4 @@ class DefaultPredictionOut(BaseModel):
     predicted_at: datetime
 
     model_config = {"from_attributes": True}
+# PR 056: Implement credit risk assessment API
