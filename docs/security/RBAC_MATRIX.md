@@ -10,3 +10,4 @@
 | **Fraud Investigator** | Assigned Branch | Run fraud pattern scans, investigate alerts, escalate/confirm/resolve/mark false positive | Cannot modify loan approvals or system settings |
 | **Auditor** | Global | Read-only access to audit logs, applications, risk assessments, fraud alerts, and report exports | Strictly read-only; cannot mutate financial records |
 | **Management / Executive** | Global | Executive dashboard, portfolio KPIs, and financial risk reports | Cannot create/edit loans or customers |
+<!-- PR 024: Configure banking operational roles -->
