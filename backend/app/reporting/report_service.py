@@ -319,3 +319,4 @@ def export_report_bytes(
     elements.append(table)
     doc.build(elements)
     return out.getvalue(), "application/pdf", f"{report.report_code}.pdf"
+# PR 097: Implement financial risk reporting service
