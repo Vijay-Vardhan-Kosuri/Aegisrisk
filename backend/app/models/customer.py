@@ -210,3 +210,4 @@ class CreditScoreHistory(Base):
     customer: Mapped["Customer"] = relationship(
         "Customer", back_populates="credit_score_histories"
     )
+# PR 032: Add customer database models
