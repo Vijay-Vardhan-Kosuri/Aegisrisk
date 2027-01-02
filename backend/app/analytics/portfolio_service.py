@@ -409,3 +409,4 @@ def create_portfolio_snapshot(
     db.commit()
     db.refresh(snap)
     return snap
+# PR 096: Implement portfolio analytics API
