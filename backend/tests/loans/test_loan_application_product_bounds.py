@@ -17,3 +17,4 @@ def test_application_rejects_amount_outside_product_bounds(client, auth_headers)
         },
     )
     assert resp.status_code == 400
+# PR 087: Implement EMI calculation service
