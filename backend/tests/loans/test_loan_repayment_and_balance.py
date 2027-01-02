@@ -31,3 +31,4 @@ def test_repayment_reduces_outstanding_principal(client, auth_headers):
     detail = client.get(f"/api/v1/loan-applications/{app['id']}", headers=auth_headers["loanofficer"]).json()
     assert float(detail["balance"]["outstanding_principal"]) == 75000.0
     assert float(detail["balance"]["repaid_principal"]) == 25000.0
+# PR 089: Implement loan repayment recording
