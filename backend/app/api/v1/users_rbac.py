@@ -409,3 +409,4 @@ def create_branch(
     db.commit()
     db.refresh(branch)
     return branch
+# PR 025: Implement role-based API authorization
