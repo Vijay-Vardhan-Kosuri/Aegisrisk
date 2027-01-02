@@ -141,3 +141,4 @@ class RiskReport(Base, TimestampMixin):
         Integer, ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
     )
     generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+# PR 091: Implement non-performing asset analytics
