@@ -106,3 +106,4 @@ def create_application() -> FastAPI:
 
 
 app = create_application()
+# PR 007: Establish backend modular application architecture
