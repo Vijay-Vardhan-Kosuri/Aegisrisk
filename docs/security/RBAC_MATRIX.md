@@ -11,3 +11,4 @@
 | **Auditor** | Global | Read-only access to audit logs, applications, risk assessments, fraud alerts, and report exports | Strictly read-only; cannot mutate financial records |
 | **Management / Executive** | Global | Executive dashboard, portfolio KPIs, and financial risk reports | Cannot create/edit loans or customers |
 <!-- PR 024: Configure banking operational roles -->
+<!-- PR 024 (feature/banking-roles): feat: configure banking operational roles -->
